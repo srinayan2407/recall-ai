@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "SF Pro Text", -apple-system, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", sans-serif;
+  
+  --color-bg-dark: #0f172a;
+  --color-bg-panel: #1e293b;
+  --color-bg-accent: #334155;
+  --color-primary-indigo: #6366f1;
+  --color-accent-green: #10b981;
+  --color-text-main: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-dark text-text-main min-h-screen font-sans;
+    background-image: 
+      radial-gradient(circle at top right, rgba(99, 102, 241, 0.1), transparent),
+      radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.05), transparent);
+  }
+}
+
+.glass-card {
+  @apply bg-bg-panel/90 backdrop-blur-md border border-border-subtle rounded-2xl p-6 shadow-xl transition-all duration-300;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-text-muted font-medium cursor-pointer;
+}
+
+.sidebar-item.active {
+  @apply bg-bg-accent text-text-main;
+}
+
+.sidebar-item:hover:not(.active) {
+  @apply bg-white/5 text-text-main;
+}
+
+.btn-primary {
+  @apply bg-primary-indigo hover:bg-indigo-500 text-white font-semibold py-3 px-6 rounded-xl transition-all shadow-lg shadow-indigo-500/20 active:scale-[0.98] flex items-center justify-center gap-2 border-none;
+}
+
+.btn-secondary {
+  @apply bg-bg-accent/50 hover:bg-bg-accent text-text-main border border-border-subtle font-medium py-3 px-6 rounded-xl transition-all flex items-center justify-center gap-2;
+}
+
+.input-field {
+  @apply bg-bg-dark/50 border border-border-subtle rounded-xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-primary-indigo/40 focus:border-primary-indigo/40 transition-all text-text-main placeholder:text-text-muted/50;
+}
+
+.ai-brief-box {
+  @apply bg-primary-indigo/10 border-l-4 border-primary-indigo rounded-xl p-6 mt-6;
+  background-image: linear-gradient(rgba(99, 102, 241, 0.1), transparent);
+}
+
+.label-caps {
+  @apply block text-[11px] font-bold text-text-muted uppercase tracking-widest mb-2 pl-1;
+}
